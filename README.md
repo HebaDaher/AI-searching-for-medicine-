@@ -1,37 +1,51 @@
-# AI-searching-for-medicine-
-Project Structure First (Double Check This):
-Before running the app, make sure your files are organized like this:
+# AI Medicine Recommender (Part 1)
 
-paradigm project/
-├── ai_medicine_bot.py
-├── med_knowledge.pl
-└── templates/
-    ├── index.html
-    ├── results.html
-    └── not_found.html
-✅ Step-by-Step Guide to Run It:
-📁 1. Open Your Project in VS Code:
+**A first version of a symptom-to-medicine recommender built with Prolog and Flask.** The user enters one symptom, and the Prolog knowledge base returns every medicine that treats it.
 
-Open VS Code
-Click File → Open and choose your paradigm project folder.
-🖥️ 2. Open Terminal in VS Code:
+Programming paradigms course project.
 
-Press Ctrl + ` (the backtick key)
-Or go to Terminal → New Terminal
-⏩ 3. Make sure you’re in the right folder:
+➡ **See [Part 2](https://github.com/HebaDaher/-ai-searching-for-medicine-part2-)** for the extended version: several symptoms, ranking by match score, and a SQLite log.
 
-cd ~/Desktop/paradigm\ project
-(Or wherever your folder is)
+> ⚠️ Educational project only. The results are **not medical advice**, and the prices, stores and "Buy now" links are simulated.
 
-🧪 4. Run your Flask app:
+## How it works
 
+- `med_knowledge.pl` holds facts such as `treats(paracetamol, [fever, headache]).` and the rule
+  `recommend_medicine(Symptom, Medicine) :- treats(Medicine, Symptoms), member(Symptom, Symptoms).`
+- `ai_medicine_bot.py` is a Flask app that turns the symptom into a safe Prolog atom ("sore throat" → `sore_throat`), queries the knowledge base with PySwip, and returns the matches as JSON.
+
+## Run it
+
+Requires [SWI-Prolog](https://www.swi-prolog.org/download/stable) (needed by PySwip) and Python 3.
+
+```bash
+pip install -r requirements.txt
 python3 ai_medicine_bot.py
-If everything is correct, you should see:
+# open http://127.0.0.1:5050 and enter a symptom, e.g. fever or sore throat
+```
 
- * Running on http://127.0.0.1:5050/
-🌐 5. Open the app in your browser:
+## Project structure
 
-Go to: http://127.0.0.1:5050
-You’ll see your form!
-Enter a symptom (like headache or cough) and press submit.
-If you set it up as explained, it will return a list of recommended medicines with “Buy Now” links.
+```
+ai_medicine_bot.py     Flask app + Prolog query
+med_knowledge.pl       Prolog facts and rules
+templates/index.html   page and front-end script
+static/style.css       styles
+```
+
+## Links
+
+- **Repository:** https://github.com/HebaDaher/ai-searching-for-medicine-
+- **Part 2:** https://github.com/HebaDaher/-ai-searching-for-medicine-part2-
+- **Author:** [Heba Daher](https://github.com/HebaDaher) · Computer Science, Canadian University Dubai
+
+## More projects by Heba
+
+- [VERA](https://github.com/HebaDaher/vera-study): graduation project: verifiable, human-confirmed AI-assisted research data analysis (study tool + prototypes)
+- [Meal Planner & Ingredient Checker](https://github.com/HebaDaher/meal-planner): HCI project: allergen and sugar checking for real packaged food, with usability tracking
+- [SheetSender](https://github.com/HebaDaher/sheetsender): hosted web app that sends consented customers email or WhatsApp messages from one Excel file per shop
+- [AI Medicine Recommender](https://github.com/HebaDaher/-ai-searching-for-medicine-part2-): Prolog knowledge base + Flask: ranks medicines by how many symptoms they match
+- [Independent Set](https://github.com/HebaDaher/independentset): NP-completeness proof and greedy vs brute-force visualizer
+- [0/1 Knapsack Visualizer](https://github.com/HebaDaher/01knapsack): animated dynamic-programming table, traceback and greedy counterexample
+- [HCI Study Tool](https://github.com/HebaDaher/hci-study): interactive lessons on business-function analysis and screen design
+- [File Transfer Application](https://github.com/HebaDaher/file-transfer-application): TCP client/server for uploading, downloading and listing files
